@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERSMART | Percentage Smart Learning</title>
+<style>
+:root{--navy:#12356b;--blue:#2477d4;--sky:#eaf5ff;--ink:#17304f;--white:#fff;--muted:#61758e;--green:#13845b;--red:#c34848}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#f4f8fd;color:var(--ink);line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--blue);color:white;font-weight:700}
+button.secondary{background:#e6f1ff;color:var(--navy)}button.ghost{background:transparent;color:var(--navy);border:1px solid #c9dbee}
+header{background:linear-gradient(120deg,#102d5c,#2477d4);color:white;padding:18px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px;font-size:1.25rem}.brand small{display:block;font-size:.68rem;letter-spacing:2px;font-weight:600;opacity:.8}
+main{max-width:1100px;margin:auto;padding:24px 18px 60px}.hero{background:linear-gradient(135deg,#e4f3ff,#fff);border:1px solid #d4e8fb;border-radius:24px;padding:30px;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:8px 0;color:var(--navy)}h2{color:var(--navy);margin-top:0}.tag{color:var(--blue);font-weight:800;letter-spacing:1px}.hero p{max-width:620px;color:#49627e}
+.motion{min-height:170px;display:grid;place-items:center;background:#d4ebff;border-radius:20px;overflow:hidden;position:relative}
+.bigpercent{font-size:4rem;font-weight:950;color:var(--blue);animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(12px) scale(.92);opacity:.55}50%{transform:translateY(-12px) scale(1.08);opacity:1}}
+.pill{display:inline-block;background:#dceeff;color:#15508d;padding:5px 10px;border-radius:99px;font-size:.8rem;font-weight:800}
+.panel,.card{background:white;border:1px solid #e0eaf4;border-radius:18px;padding:20px;box-shadow:0 5px 20px #17304f0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.nav button{background:white;color:var(--navy);border:1px solid #d7e5f2}.nav button.active{background:var(--navy);color:white}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9e8;border-radius:10px;margin:6px 0 12px;background:white;color:var(--ink)}
+label{font-weight:700;font-size:.92rem}.muted{color:var(--muted);font-size:.92rem}.hidden{display:none!important}
+.lesson h3{color:#1b5da5}.formula{background:#edf6ff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;font-weight:750}
+.question{font-size:1.1rem;font-weight:750}.option{display:block;text-align:left;width:100%;margin:8px 0;background:#f3f8fd;color:var(--ink);border:1px solid #d9e7f4}.option.selected{border:2px solid var(--blue);background:#e5f2ff}
+.progress{height:9px;background:#e4edf6;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:#2582dc;width:0;transition:width .3s}
+footer{text-align:center;color:#71839a;padding:25px;font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{padding:9px;border-bottom:1px solid #e3ebf3;text-align:left}th{color:var(--navy)}
+.feedback{padding:12px;border-radius:10px;background:#edf8f3;color:#176347;margin:12px 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:22px}.motion{min-height:120px}.bigpercent{font-size:3rem}}
+</style>
+</head>
+<body>
+<header><div class="brand">PERSMART <small>PERCENTAGE SMART LEARNING</small></div><div>Belajar persentase dengan cara yang dekat dengan kehidupan.</div></header>
+<main>
+<section id="welcome" class="hero">
+ <div><span class="tag">CERDAS MENGHITUNG, BIJAK MENGELOLA KEUANGAN</span><h1>Persentase jadi lebih mudah!</h1>
+ <p>Hai, sahabat matematika! Di sini kita belajar memahami persentase, membaca promo, dan mengambil keputusan belanja dengan lebih cermat.</p>
+ <div class="grid"><div><label>Nama siswa</label><input id="studentName" placeholder="Tulis nama kamu"></div><div><label>Kelas</label><input id="studentClass" placeholder="Contoh: X-1"></div></div>
+ <button onclick="enterApp()">Mulai belajar</button> <button class="secondary" onclick="showGuide()">Petunjuk penggunaan</button>
+ <p class="muted">Dikembangkan oleh <b>Mustakim</b></p></div>
+ <div class="motion"><div class="bigpercent" id="movingPercent">25%</div></div>
+</section>
+<section id="guide" class="panel hidden"><h2>Petunjuk penggunaan</h2><ol><li>Isi nama dan kelas sebelum mulai.</li><li>Pilih materi atau aktivitas yang ingin dipelajari. Kamu bebas menentukan urutannya.</li><li>Baca contoh, kerjakan tantangan, lalu ikuti kuis.</li><li>Di akhir, tulis refleksi singkat tentang pengalaman belajarmu.</li></ol><button onclick="hideGuide()">Kembali</button></section>
+<section id="workspace" class="hidden">
+ <div class="panel"><span class="pill" id="studentBadge"></span><h2>Selamat datang di PERSMART!</h2><p>Pilih bagian yang ingin kamu pelajari. Tidak harus berurutan, ya.</p>
+ <div class="nav" id="nav"></div></div>
+ <div id="content" class="panel" style="margin-top:16px"></div>
+</section>
+</main>
+<footer>PERSMART · Percentage Smart Learning<br>Dikembangkan oleh Mustakim</footer>
+<script>
+const SUPABASE_URL="GANTI_DENGAN_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY="GANTI_DENGAN_SUPABASE_ANON_KEY";
+let db=null, student={name:"",klass:""}, quizState=null, timer=null, musicOn=false, audioCtx=null;
+const sections=[
+ ["Beranda","home"],["Persentase","percentage"],["Diskon tunggal","single"],["Diskon bertingkat","double"],["Pajak","tax"],["Cashback","cashback"],["Bandingkan promo","compare"],["Mini Market","market"],["Berburu diskon","hunt"],["Misi keuangan","mission"],["Kuis 20 soal","quiz"],["Refleksi","reflect"],["Peringkat","leaderboard"],["Guru","admin"]
+];
+const lessons={
+ percentage:`<div class="lesson"><span class="pill">MEMAHAMI</span><h2>Apa itu persentase?</h2><p>Persentase berarti bagian dari seratus. Simbolnya adalah %.</p><div class="formula">p% = p / 100</div><h3>Contoh</h3><p>25% dari 200.000 = 25/100 × 200.000 = <b>50.000</b>.</p><p>Artinya, 25% menunjukkan 25 bagian dari setiap 100 bagian.</p></div>`,
+ single:`<div class="lesson"><h2>Diskon tunggal</h2><p>Diskon adalah potongan harga dari harga awal.</p><div class="formula">Diskon = persentase diskon × harga awal<br>Harga akhir = harga awal − diskon</div><h3>Contoh</h3><p>Sepatu seharga Rp200.000 mendapat diskon 20%.</p><p>Diskon = 20/100 × 200.000 = Rp40.000.</p><p>Harga akhir = 200.000 − 40.000 = <b>Rp160.000</b>.</p></div>`,
+ double:`<div class="lesson"><h2>Diskon bertingkat</h2><p>Diskon 20% + 10% bukan berarti langsung 30%. Diskon kedua dihitung dari harga setelah diskon pertama.</p><div class="formula">Harga akhir = harga awal × (1 − d₁) × (1 − d₂)</div><h3>Contoh</h3><p>Harga Rp100.000, diskon 20% lalu 10%.</p><p>Setelah diskon pertama: 100.000 − 20.000 = 80.000.</p><p>Diskon kedua: 10% × 80.000 = 8.000.</p><p>Harga akhir = <b>Rp72.000</b>.</p></div>`,
+ tax:`<div class="lesson"><h2>Pajak</h2><p>Pajak dapat menambah jumlah yang harus dibayar. Perhatikan tarif yang tertulis pada soal atau informasi transaksi.</p><div class="formula">Pajak = tarif pajak × harga sebelum pajak<br>Total = harga sebelum pajak + pajak</div><h3>Contoh latihan</h3><p>Harga barang Rp150.000 dan pajak pada contoh ini 10%.</p><p>Pajak = 10% × 150.000 = Rp15.000. Total = <b>Rp165.000</b>.</p><p class="muted">Tarif 10% hanya contoh perhitungan, bukan ketentuan tarif pajak yang berlaku untuk semua barang.</p></div>`,
+ cashback:`<div class="lesson"><h2>Cashback</h2><p>Cashback adalah pengembalian sebagian uang sesuai syarat promo. Periksa batas maksimal dan ketentuan penggunaannya.</p><div class="formula">Cashback = persentase cashback × nilai transaksi<br>Biaya efektif = pembayaran − cashback</div><h3>Contoh</h3><p>Belanja Rp200.000 dengan cashback 10% maksimal Rp15.000.</p><p>10% × 200.000 = Rp20.000, tetapi batas maksimal Rp15.000. Cashback yang diterima adalah <b>Rp15.000</b>.</p></div>`,
+ compare:`<div class="lesson"><h2>Memilih promo terbaik</h2><p>Jangan hanya melihat angka persentase. Bandingkan harga akhir, batas maksimal diskon, ongkir, dan syarat promo.</p><p><b>Situasi:</b> Barang seharga Rp250.000. Promo A diskon 20%. Promo B diskon Rp40.000.</p><p>Promo A: 20% × 250.000 = Rp50.000, harga akhir Rp200.000.</p><p>Promo B: harga akhir Rp210.000.</p><p>Jadi, untuk situasi ini Promo A lebih hemat Rp10.000.</p></div>`
+};
+function enterApp(){const n=document.getElementById('studentName').value.trim(),c=document.getElementById('studentClass').value.trim();if(!n||!c){alert('Isi nama dan kelas dulu, ya.');return}student={name:n,klass:c};document.getElementById('welcome').classList.add('hidden');document.getElementById('guide').classList.add('hidden');document.getElementById('workspace').classList.remove('hidden');document.getElementById('studentBadge').textContent=n+' · '+c;renderNav();render('home');}
+function showGuide(){document.getElementById('guide').classList.remove('hidden')}function hideGuide(){document.getElementById('guide').classList.add('hidden')}
+function renderNav(){document.getElementById('nav').innerHTML=sections.map(s=>`<button onclick="render('${s[1]}')">${s[0]}</button>`).join('')}
+function render(id){const el=document.getElementById('content');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.textContent===sections.find(s=>s[1]===id)?.[0]));if(lessons[id]){el.innerHTML=lessons[id];return}
+const pages={
+home:`<h2>Mulai dari mana saja!</h2><p>Belajar sedikit demi sedikit. Pilih materi, coba aktivitas, lalu uji pemahamanmu.</p><div class="grid"><div class="card"><h3>Memahami</h3><p>Kenali konsep dan rumus persentase.</p></div><div class="card"><h3>Mengaplikasikan</h3><p>Gunakan matematika untuk membaca promo dan mengatur uang.</p></div><div class="card"><h3>Merefleksikan</h3><p>Ceritakan hal yang sudah kamu pahami.</p></div></div><button onclick="toggleMusic()">Musik: ${musicOn?'Matikan':'Nyalakan'}</button><p class="muted">Musik latar sederhana dibuat oleh browser setelah tombol ditekan. Efek suara juga mengikuti interaksi.</p>`,
+market:`<h2>Mini Market</h2><p>Kamu membeli tas seharga Rp120.000 dengan diskon 15%. Berapa yang harus dibayar?</p><button onclick="answerActivity('market',102000)">Rp102.000</button> <button class="secondary" onclick="answerActivity('market',108000)">Rp108.000</button><div id="activityFeedback"></div>`,
+hunt:`<h2>Berburu Diskon</h2><p>Harga awal sebuah jaket Rp300.000. Promo A diskon 25%. Promo B potongan Rp70.000. Promo mana yang lebih hemat?</p><button onclick="answerActivity('hunt','A')">Promo A</button> <button class="secondary" onclick="answerActivity('hunt','B')">Promo B</button><div id="activityFeedback"></div>`,
+mission:`<h2>Misi Keuangan</h2><p>Uang belanjamu Rp100.000. Kamu ingin membeli buku Rp45.000 dan alat tulis Rp25.000. Toko memberi diskon 10% untuk total belanja. Apakah uangmu cukup?</p><button onclick="answerActivity('mission','cukup')">Cukup</button> <button class="secondary" onclick="answerActivity('mission','tidak')">Tidak cukup</button><div id="activityFeedback"></div>`,
+quiz:`<h2>Kuis PERSMART</h2><p>20 soal campuran. Setiap soal memiliki waktu 60 detik. Soal diacak setiap kali kuis dimulai.</p><button onclick="startQuiz()">Mulai kuis</button><div id="quizArea"></div>`,
+reflect:`<h2>Waktunya refleksi</h2><p>Tidak perlu takut salah. Ceritakan pengalaman belajarmu dengan jujur.</p><label>Apa hal baru yang saya pelajari?</label><textarea id="r1" rows="2"></textarea><label>Bagian mana yang paling mudah atau menantang?</label><textarea id="r2" rows="2"></textarea><label>Bagaimana materi ini berguna dalam kehidupan sehari-hari?</label><textarea id="r3" rows="2"></textarea><button onclick="saveReflection()">Kirim refleksi</button><div id="reflectMsg"></div>`,
+leaderboard:`<h2>Peringkat belajar</h2><p class="muted">Peringkat bersama akan tampil setelah database Supabase dihubungkan. Untuk saat ini, hasil hanya tersimpan di perangkat ini.</p><div id="rankData">Belum ada data peringkat.</div>`,
+admin:`<h2>Ruang Guru</h2><p>Masuk menggunakan akun guru yang dibuat melalui Supabase Auth. Jangan menaruh kata sandi atau service-role key di dalam file HTML.</p><label>Email guru</label><input id="adminEmail" type="email" placeholder="email guru"><label>Kata sandi</label><input id="adminPass" type="password" placeholder="Kata sandi"><button onclick="adminLogin()">Masuk sebagai guru</button><div id="adminArea"></div><p class="muted">Dashboard membutuhkan konfigurasi Supabase dan kebijakan keamanan database. Detail setup ada pada petunjuk PDF.</p>`
+};
+el.innerHTML=pages[id]||'<h2>Bagian ini sedang disiapkan.</h2>';
+}
+function answerActivity(which,answer){let ok=(which==='market'&&answer===102000)||(which==='hunt'&&answer==='A')||(which==='mission'&&answer==='cukup');document.getElementById('activityFeedback').innerHTML=`<div class="feedback">${ok?'Tepat! Bagus, kamu sudah memperhatikan perhitungannya.':'Belum tepat. Coba hitung lagi langkah demi langkah, ya.'}</div>`;sound(ok)}
+const questions=[
+['20% dari 150.000 adalah …',['15.000','20.000','30.000','35.000'],2,'20/100 × 150.000 = 30.000.'],
+['Harga 80.000 didiskon 25%. Harga akhirnya …',['55.000','60.000','65.000','70.000'],1,'Diskon 20.000, sehingga harga akhir 60.000.'],
+['Diskon 10% dari 250.000 adalah …',['15.000','20.000','25.000','30.000'],2,'10/100 × 250.000 = 25.000.'],
+['Barang 100.000 didiskon 20%, lalu 10%. Harga akhir …',['70.000','72.000','75.000','80.000'],1,'100.000 × 0,8 × 0,9 = 72.000.'],
+['Harga 200.000 dikenai pajak contoh 10%. Total …',['210.000','215.000','220.000','230.000'],2,'Pajak 20.000, total 220.000.'],
+['Cashback 10% maksimal 12.000 untuk transaksi 150.000. Cashback …',['10.000','12.000','15.000','18.000'],1,'10% adalah 15.000, tetapi dibatasi maksimal 12.000.'],
+['35% sama dengan pecahan …',['7/10','7/20','3/5','1/4'],1,'35/100 disederhanakan menjadi 7/20.'],
+['Harga 400.000 turun menjadi 340.000. Persentase penurunan …',['10%','12%','15%','20%'],2,'Penurunan 60.000; 60.000/400.000 × 100% = 15%.'],
+['Promo A potong 30.000, B diskon 12% dari 300.000. Lebih hemat …',['A','B','Sama','Tidak bisa ditentukan'],1,'B memberi potongan 36.000, lebih besar 6.000.'],
+['15% dari 80.000 ditambah 5% dari 80.000 adalah …',['12.000','16.000','20.000','24.000'],1,'12.000 + 4.000 = 16.000.'],
+['Harga 500.000 diskon 20%. Besar potongan …',['50.000','80.000','100.000','120.000'],2,'20% × 500.000 = 100.000.'],
+['Jika 40% siswa dari 30 orang ikut klub, jumlahnya …',['10','12','14','15'],1,'40/100 × 30 = 12 siswa.'],
+['Sebuah barang 120.000 naik 10%. Harga baru …',['126.000','130.000','132.000','140.000'],2,'Kenaikan 12.000, menjadi 132.000.'],
+['Diskon 50% lalu 50% setara diskon tunggal …',['50%','65%','75%','100%'],2,'Harga tersisa 0,5 × 0,5 = 25%, jadi diskon 75%.'],
+['Belanja 90.000 mendapat cashback 5%. Cashback …',['3.500','4.000','4.500','5.000'],2,'5% × 90.000 = 4.500.'],
+['Harga 240.000 setelah diskon menjadi 180.000. Diskonnya …',['20%','25%','30%','35%'],2,'Potongan 60.000; 60.000/240.000 = 25%.'],
+['Pilih pernyataan yang benar tentang diskon 20% + 10%.',['Selalu 30%','Diskon kedua dari harga awal','Diskon kedua dari harga setelah diskon pertama','Tidak ada potongan'],2,'Diskon bertingkat kedua dihitung dari harga yang sudah dikurangi.'],
+['Anggaran 200.000. Barang 125.000 diskon 20%, ongkir 15.000. Sisa uang …',['50.000','60.000','65.000','75.000'],2,'Harga setelah diskon 100.000; total 115.000; sisa 85.000.'],
+['Toko A memberi diskon 15% pada 200.000. Toko B potong 28.000. Pilihan hemat …',['A','B','Sama','Tidak bisa dibandingkan'],0,'A memberi potongan 30.000, lebih besar dari 28.000.'],
+['Mengapa syarat promo perlu dibaca?',['Agar cepat membeli','Agar tahu batas dan ketentuan manfaat promo','Agar harga selalu gratis','Tidak perlu dibaca'],1,'Syarat dapat memuat batas maksimal, minimum belanja, dan masa berlaku.']
+];
+let qIndex=0,answers=[],remaining=60,questionOrder=[];
+function startQuiz(){questionOrder=[...Array(questions.length).keys()].sort(()=>Math.random()-.5);qIndex=0;answers=[];showQuestion()}
+function showQuestion(){clearInterval(timer);remaining=60;let q=questions[questionOrder[qIndex]],area=document.getElementById('quizArea');area.innerHTML=`<p>Soal ${qIndex+1} dari 20 · Waktu: <b id="timeLeft">60</b> detik</p><div class="progress"><span style="width:${(qIndex/20)*100}%"></span></div><p class="question">${q[0]}</p>${q[1].map((v,i)=>`<button class="option" onclick="submitAnswer(${i})">${String.fromCharCode(65+i)}. ${v}</button>`).join('')}`;timer=setInterval(()=>{remaining--;let t=document.getElementById('timeLeft');if(t)t.textContent=remaining;if(remaining<=0){clearInterval(timer);answers.push({idx:questionOrder[qIndex],choice:-1});nextQuestion()}},1000)}
+function submitAnswer(choice){clearInterval(timer);answers.push({idx:questionOrder[qIndex],choice});sound(choice===questions[questionOrder[qIndex]][2]);nextQuestion()}
+function nextQuestion(){qIndex++;if(qIndex<20)showQuestion();else finishQuiz()}
+async function finishQuiz(){clearInterval(timer);let score=0,correct=0;let details=answers.map(a=>{let q=questions[a.idx],ok=a.choice===q[2];if(ok){correct++;score+=5}return {q:q[0],chosen:a.choice<0?'Waktu habis':q[1][a.choice],right:q[1][q[2]],ok,explain:q[3]}});let wrong=20-correct;document.getElementById('quizArea').innerHTML=`<h3>Kuis selesai!</h3><p>Nilai: <b>${score}/100</b> · Benar: ${correct} · Belum tepat: ${wrong}</p>${details.map((d,i)=>`<div class="card"><b>${i+1}. ${d.q}</b><p>${d.ok?'Benar':'Belum tepat'} · Jawabanmu: ${d.chosen}</p><p>Jawaban: <b>${d.right}</b></p><p class="muted">${d.explain}</p></div>`).join('')}<button onclick="render('quiz')">Coba lagi</button>`;localStorage.setItem('persmart_last_score',JSON.stringify({student,score,correct,wrong,at:new Date().toISOString()}));await saveRecord('quiz_results',{student_name:student.name,class_name:student.klass,score,correct_count:correct,wrong_count:wrong,answers:details});}
+async function saveReflection(){let data={student_name:student.name,class_name:student.klass,learning_new:document.getElementById('r1').value,challenge:document.getElementById('r2').value,application:document.getElementById('r3').value};if(!data.learning_new&&!data.challenge&&!data.application){alert('Isi setidaknya satu jawaban refleksi.');return}let ok=await saveRecord('reflections',data);document.getElementById('reflectMsg').innerHTML='<div class="feedback">'+(ok?'Refleksimu berhasil dikirim. Terima kasih sudah bercerita!':'Refleksi tersimpan di perangkat ini. Hubungkan database agar guru dapat melihatnya.')+'</div>'}
+async function initDB(){if(!SUPABASE_URL.startsWith('https://')||SUPABASE_ANON_KEY.startsWith('GANTI_'))return;try{let s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=()=>{db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)};document.head.appendChild(s)}catch(e){console.warn(e)}}
+async function saveRecord(table,row){localStorage.setItem('persmart_'+table,JSON.stringify([...(JSON.parse(localStorage.getItem('persmart_'+table)||'[]')),row]));if(!db)return false;try{let {error}=await db.from(table).insert(row);if(error)throw error;return true}catch(e){console.error(e);return false}}
+async function adminLogin(){if(!db){alert('Supabase belum diatur. Ikuti petunjuk konfigurasi di PDF.');return}let {data,error}=await db.auth.signInWithPassword({email:document.getElementById('adminEmail').value,password:document.getElementById('adminPass').value});if(error){alert('Login belum berhasil. Periksa akun guru.');return}let area=document.getElementById('adminArea');area.innerHTML='<p class="feedback">Berhasil masuk. Memuat data…</p>';let [r,f]=await Promise.all([db.from('quiz_results').select('*').order('score',{ascending:false}),db.from('reflections').select('*')]);if(r.error||f.error){area.innerHTML='<p>Belum dapat membaca data. Periksa kebijakan keamanan database.</p>';return}area.innerHTML='<h3>Hasil kuis</h3>'+makeTable(r.data,['student_name','class_name','score','correct_count','wrong_count'])+'<h3>Refleksi siswa</h3>'+makeTable(f.data,['student_name','class_name','learning_new','challenge','application'])+'<button class="secondary" onclick="adminLogout()">Keluar</button>'}
+function makeTable(rows,keys){if(!rows.length)return'<p>Belum ada data.</p>';return'<div style="overflow:auto"><table><tr>'+keys.map(k=>`<th>${k}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+keys.map(k=>`<td>${escapeHTML(r[k]??'')}</td>`).join('')+'</tr>').join('')+'</table></div>'}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function adminLogout(){await db.auth.signOut();document.getElementById('adminArea').innerHTML='Kamu sudah keluar.'}
+function sound(correct){try{let C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=correct?660:220;g.gain.value=.04;o.start();o.stop(audioCtx.currentTime+.12)}catch(e){}}
+function toggleMusic(){musicOn=!musicOn;if(musicOn){try{let C=window.AudioContext||window.webkitAudioContext;audioCtx=audioCtx||new C();playTone()}catch(e){}}render('home')}
+function playTone(){if(!musicOn||!audioCtx)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=330;g.gain.value=.012;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.35);setTimeout(()=>{if(musicOn)playTone()},700)}
+setInterval(()=>{let el=document.getElementById('movingPercent');if(el){let nums=['10%','25%','50%','75%','100%'];el.textContent=nums[Math.floor(Date.now()/1800)%nums.length]}},300);
+initDB();
+</script>
+</body></html>
